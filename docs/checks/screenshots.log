@@ -1,0 +1,11 @@
+# scripts/screenshots.mjs（Playwright Chromium，viewport 1440x1000，fullPage）
+# 执行时间：2026-12-12T00:48:21+08:00
+# 退出码：0
+saved 01-step1-source.png
+saved 02-step2-upload.png
+saved 03-step3-mapping.png
+saved 04-step4-preview.png
+saved 05-step5-commit.png
+saved 06-step6-report.png
+saved 07-detail-rollback.png
+

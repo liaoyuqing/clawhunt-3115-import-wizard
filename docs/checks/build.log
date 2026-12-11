@@ -1,0 +1,23 @@
+# npm run build（vite build）
+# 执行时间：2026-12-12T00:46:25+08:00
+# 退出码：0
+
+> clawhunt-3115-import-wizard@1.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 4154 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                    0.40 kB │ gzip:   0.32 kB
+dist/assets/index-BsILdKv6.css   268.73 kB │ gzip:  30.31 kB
+dist/assets/browser-B_U7GTMb.js  318.85 kB │ gzip: 106.90 kB
+dist/assets/index-B1wevHzo.js    810.81 kB │ gzip: 242.28 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 34.44s
+

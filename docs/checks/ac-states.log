@@ -1,0 +1,35 @@
+# 各状态取证日志（文本版，与截图同源）
+
+采集时间：2026-12-12T00:50:11+08:00
+采集脚本：scripts/ac-states.mjs（Playwright，断言失败即非零退出），本次退出码 0；截图脚本 scripts/screenshots.mjs 退出码 0。
+字段：AC / 状态项 / 期望值 / 实测值 / 证据文件
+
+| AC | 状态项 | 期望值 | 实测值 | 证据文件 |
+| --- | --- | --- | --- | --- |
+| AC1 | 第 3 步缺失必填映射时「下一步」按钮状态 | 禁用（t-is-disabled），点击不触发下一步 | 禁用；缺失清单显示「手机号」；点击后 onNext 未被调用 | tests/mapping-step.test.tsx；evidence/03-step3-mapping.png；docs/checks/test.log |
+| AC2 | 导入进度轮询间隔 | 2000 毫秒 | POLL_INTERVAL_MS=2000；推进 1999ms 未调用、再推进 1ms 调用 1 次 | tests/job-polling.test.tsx；docs/checks/test.log |
+| AC2 | 任务完成后自动进入第 6 步 | 轮询到 completed 后展示对账报告 | getJob 连续两次轮询后 onCompleted 触发，界面出现「导入结果与对账报告」 | tests/job-polling.test.tsx；tests/wizard-flow.test.tsx；evidence/06-step6-report.png |
+| AC3 | 回滚输入批次号前 8 位不匹配 | 确认按钮不可点击 | 输入 A1C9F2 或完整批次号 A1C9F204-7E31 时按钮均为 t-is-disabled，输入 a1c9f204 后可用 | tests/rollback-dialog.test.tsx；evidence/07-detail-rollback.png |
+| AC4 | 无 import:rollback 权限的详情页 | 不渲染回滚按钮 | viewer 角色下 rollback-card、rollback-open 与「发起回滚」均不存在；admin 下存在 | tests/detail-rollback.test.tsx；docs/checks/test.log |
+| AC5 | 六步 + 详情截图数量 | 7 张 | 7 张（01..07），宽度均为 1440px，字节与 sha256 见 evidence/MANIFEST.md | evidence/01..07；evidence/MANIFEST.md |
+| 列表 | 数据态 | 6 条批次含状态标签与计数 | 截图可见 6 条批次 | evidence/08-list-data.png |
+| 列表 | 加载状态 | 骨架屏而非空态 | 出现骨架屏，无空态文案 | evidence/09-list-loading.png；tests/list-page.test.tsx |
+| 列表 | 空结果 | 展示空态与重置筛选 | 「没有符合筛选条件的导入批次」 | evidence/10-list-empty.png；tests/list-page.test.tsx |
+| 列表 | 接口失败 | 错误提示 + 重试 | 错误提示与重试按钮渲染 | tests/list-page.test.tsx |
+| 详情 | 校验失败批次 | 状态标签、错误计数、未生成报告说明 | 三项均可见，回滚入口置灰 | evidence/11-validation-failed.png |
+| 提交 | 提交失败（未跳过错误行） | 可见错误提示且可重试 | 红色告警说明仍有错误行，停留在第 5 步 | evidence/12-submit-failed.png |
+| 回滚 | 回滚成功 | 状态变为已回滚并提示成功 | 绿色成功提示、状态标签已回滚、时间线追加节点 | evidence/13-rollback-success.png |
+| 回滚 | 回滚失败 | 弹窗内可见失败原因 | 弹窗内红色提示下游凭证需财务复核 | evidence/14-rollback-failure.png |
+
+## scripts/ac-states.mjs 实际输出
+
+```text
+saved 08-list-data.png
+saved 09-list-loading.png
+saved 10-list-empty.png
+saved 11-validation-failed.png
+saved 12-submit-failed.png
+saved 13-rollback-success.png
+saved 14-rollback-failure.png
+ac states done
+```

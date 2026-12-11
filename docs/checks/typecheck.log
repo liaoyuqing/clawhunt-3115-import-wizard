@@ -1,0 +1,8 @@
+# npm run typecheck（tsc --noEmit）
+# 执行时间：2026-12-12T00:46:25+08:00
+# 退出码：0
+
+> clawhunt-3115-import-wizard@1.0.0 typecheck
+> tsc --noEmit
+
+
