@@ -13,6 +13,8 @@ interface Props {
 export default function RollbackDialog({ visible, batchNo, loading, error, onCancel, onConfirm }: Props) {
   const [reason, setReason] = useState('');
   const [confirmCode, setConfirmCode] = useState('');
+  const normalize = (value: string) => value.trim().toLowerCase().replace(/[-\s]/g, '');
+  const batchPrefix = normalize(batchNo).slice(0, 8);
   const prefix = batchNo.slice(0, 8);
 
   useEffect(() => {
@@ -22,7 +24,9 @@ export default function RollbackDialog({ visible, batchNo, loading, error, onCan
     }
   }, [visible]);
 
-  const codeMatches = confirmCode.trim().toUpperCase() === prefix.toUpperCase();
+  const normalizedCode = normalize(confirmCode);
+  const codeMatches =
+    normalizedCode.length >= 8 && batchPrefix.length === 8 && normalizedCode.slice(0, 8) === batchPrefix;
   const disabled = loading || reason.trim().length < 5 || !codeMatches;
 
   return (
@@ -33,7 +37,7 @@ export default function RollbackDialog({ visible, batchNo, loading, error, onCan
       width={540}
       onClose={onCancel}
       onCancel={onCancel}
-      onConfirm={() => onConfirm(reason.trim(), confirmCode.trim())}
+      onConfirm={() => onConfirm(reason.trim(), normalizedCode.slice(0, 8))}
       confirmBtn={{ content: '确认回滚', theme: 'danger', loading, disabled }}
       cancelBtn="取消"
       destroyOnClose
@@ -61,7 +65,7 @@ export default function RollbackDialog({ visible, batchNo, loading, error, onCan
           onChange={(value) => setConfirmCode(String(value))}
         />
         <div className="field-hint">
-          输入批次号前 8 位（不区分大小写）后确认按钮才可点击；当前期望：<span className="mono">{prefix}</span>
+          输入批次号前 8 位（不区分大小写与连字符，也可直接粘贴完整批次号）后确认按钮才可点击；当前期望：<span className="mono">{prefix}</span>
         </div>
       </div>
 

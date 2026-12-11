@@ -1,6 +1,7 @@
 # npm run test（vitest run --reporter=verbose）
-# 执行时间：2026-12-12T00:46:25+08:00
+# 执行时间：2026-12-12T01:25:38+08:00
 # 退出码：0
+
 
 > clawhunt-3115-import-wizard@1.0.0 test
 > vitest run --reporter=verbose
@@ -11,11 +12,13 @@
  ✓ tests/job-polling.test.tsx > AC2 进度轮询间隔与完成回调 > 轮询间隔常量为 2000 毫秒
  ✓ tests/job-polling.test.tsx > AC2 进度轮询间隔与完成回调 > 首次轮询在 2 秒时发生，不足 2 秒不会调用
  ✓ tests/job-polling.test.tsx > AC2 进度轮询间隔与完成回调 > 任务完成后停止轮询并触发 onCompleted（用于自动进入第 6 步）
- ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 未填写原因或批次号时确认按钮禁用
- ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 批次号前 8 位不匹配时确认按钮不可点击
- ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 输入完整批次号而非前 8 位时仍然禁用
- ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 原因与批次号前 8 位都正确时确认按钮可点击并回传参数
  ✓ tests/detail-rollback.test.tsx > AC4 回滚入口的权限渲染 > 无 import:rollback 权限时详情页不渲染回滚按钮
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 未填写原因或批次号时确认按钮禁用
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 只输入前 6 位（A1C9F2）时不匹配，确认按钮不可点击
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 输入完整批次号 A1C9F204-7E31 也启用，并回传前 8 位
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 输入大写前 8 位 A1C9F204 启用
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 大小写混写且带连字符的 a1C9-F204 同样启用
+ ✓ tests/rollback-dialog.test.tsx > AC3 回滚二次确认：批次号前 8 位校验 > 输入 WRONG123 时确认按钮禁用（与截图同一状态）
  ✓ tests/mapping-step.test.tsx > AC1 第 3 步必填映射守卫 > 缺失必填映射时“下一步”按钮为禁用状态并展示缺失清单
  ✓ tests/mapping-step.test.tsx > AC1 第 3 步必填映射守卫 > 补齐手机号映射后“下一步”按钮恢复可用
  ✓ tests/mapping-step.test.tsx > AC1 第 3 步必填映射守卫 > 必填字段全部缺失时禁用并列出全部字段
@@ -26,11 +29,11 @@
  ✓ tests/list-page.test.tsx > 批次列表状态 > 空列表展示空态与清空筛选按钮
  ✓ tests/list-page.test.tsx > 批次列表状态 > 有数据时展示批次号前 8 位、状态、计数与操作
  ✓ tests/list-page.test.tsx > 批次列表状态 > 接口失败展示错误提示与重试入口
- ✓ tests/wizard-flow.test.tsx > AC2 六步向导：2 秒轮询完成后自动进入第 6 步 > 从第 1 步走到第 6 步，轮询完成后展示对账报告 4855ms
+ ✓ tests/wizard-flow.test.tsx > AC2 六步向导：2 秒轮询完成后自动进入第 6 步 > 从第 1 步走到第 6 步，轮询完成后展示对账报告 4832ms
 
  Test Files  6 passed (6)
-      Tests  19 passed (19)
-   Start at  00:46:27
-   Duration  44.77s (transform 14.19s, setup 2.92s, collect 153.30s, tests 6.57s, environment 11.53s, prepare 1.80s)
+      Tests  21 passed (21)
+   Start at  01:25:39
+   Duration  38.33s (transform 14.28s, setup 3.78s, collect 126.05s, tests 6.54s, environment 14.54s, prepare 1.44s)
 
 
